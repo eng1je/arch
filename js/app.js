@@ -246,6 +246,12 @@ async function loadExams(subjectId, subjectName, departmentName) {
                 data.forEach(exam => {
                     const item = document.createElement('div');
                     item.className = 'exam-item';
+                    item.dataset.examId = exam.id || '';
+                    item.dataset.examName = exam.name || '';
+                    item.dataset.examYear = exam.year || '';
+                    item.dataset.examSemester = exam.semester || '';
+                    item.dataset.examUrl = exam.file_url || '';
+                    item.dataset.examSubject = subjectName || '';
                     item.innerHTML = `
                         <div class="exam-info">
                             <h3 class="exam-name">${escapeHtml(exam.name)}</h3>
@@ -268,6 +274,14 @@ async function loadExams(subjectId, subjectName, departmentName) {
                             <a href="${escapeHtml(exam.file_url)}" target="_blank" download class="btn btn-primary">
                                 <i class="fas fa-download"></i> تحميل
                             </a>
+                            <button type="button" class="exam-icon-btn" data-save-exam
+                                    aria-label="حفظ في المفضلة" title="حفظ في المفضلة" aria-pressed="false">
+                                <i class="far fa-star"></i>
+                            </button>
+                            <button type="button" class="exam-icon-btn" data-share-exam
+                                    aria-label="مشاركة الامتحان" title="مشاركة">
+                                <i class="fas fa-share-nodes"></i>
+                            </button>
                         </div>
                     `;
                     list.appendChild(item);

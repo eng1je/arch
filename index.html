@@ -3,11 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1830">
     <title>أرشيف امتحانات كلية الهندسة – جامعة الجفرة</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('eh-theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+            } catch (e) { }
+        })();
+    </script>
     <meta name="description" content="أرشيف امتحانات السنوات السابقة لكلية الهندسة - جامعة الجفرة. استعرض، معاينة، وتحميل امتحانات PDF بسهولة">
     <link rel="icon" type="image/png" href="images/logo-128.png">
     <link rel="apple-touch-icon" href="images/logo-128.png">
-    <link rel="stylesheet" href="css/style.css?v=20261023f">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="css/style.css?v=20261101c">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,6 +40,9 @@
                     </a>
                     <button class="btn-search-toggle" id="searchToggleBtn" aria-label="بحث سريع" title="بحث سريع">
                         <i class="fas fa-search"></i>
+                    </button>
+                    <button class="btn-admin btn-theme" id="themeToggle" data-theme-toggle aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">
+                        <i class="fas fa-moon"></i>
                     </button>
                     <button class="btn-admin" onclick="window.location.href='admin.html'" aria-label="لوحة الإدارة" title="لوحة الإدارة">
                         <i class="fas fa-user-shield"></i>
@@ -106,6 +120,12 @@
                         <span>الجداول الدراسية</span>
                     </a>
                 </div>
+
+                <button type="button" class="hero-saved" id="savedOpen" data-saved-open hidden>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <span>المفضلة</span>
+                    <span class="hero-saved-count" id="savedCount">0</span>
+                </button>
             </div>
 
             <div class="hero-stage" aria-hidden="true">
@@ -280,11 +300,31 @@
         </div>
     </div>
 
+    <!-- Saved (Favorites) Modal -->
+    <div id="savedModal" class="modal modal-saved" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+        <div class="modal-content modal-saved-content">
+            <div class="modal-header">
+                <h3 id="savedModalTitle"><i class="fas fa-star"></i> المفضلة</h3>
+                <button class="modal-close" id="savedModalClose" aria-label="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="saved-list" id="savedList"></div>
+                <div class="empty-state saved-empty" id="savedEmpty" style="display: none;">
+                    <i class="far fa-star"></i>
+                    <p>لم تحفظ أي امتحان بعد — اضغط النجمة بجانب أي امتحان ليظهر هنا.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/config.js?v=20261023f"></script>
-    <script src="js/app.js?v=20261023f"></script>
-    <script src="js/effects.js?v=20261023f"></script>
+    <script src="js/config.js?v=20261101c"></script>
+    <script src="js/app.js?v=20261101c"></script>
+    <script src="js/enhance.js?v=20261101c"></script>
+    <script src="js/effects.js?v=20261101c"></script>
 </body>
 </html>

@@ -3,11 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1830">
     <title>الجداول الدراسية – أرشيف امتحانات كلية الهندسة – جامعة الجفرة</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('eh-theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+            } catch (e) { }
+        })();
+    </script>
     <meta name="description" content="الجداول الدراسية لكلية الهندسة – جامعة الجفرة. اختر القسم واستعرض الجدول كاملاً بحجم كبير مع تمييز اليوم الحالي.">
     <link rel="icon" type="image/png" href="images/logo-128.png">
     <link rel="apple-touch-icon" href="images/logo-128.png">
-    <link rel="stylesheet" href="css/style.css?v=20261023f">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="css/style.css?v=20261101c">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,6 +38,9 @@
                     <a class="btn-admin" href="index.html" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية">
                         <i class="fas fa-house"></i>
                     </a>
+                    <button class="btn-admin btn-theme" id="themeToggle" data-theme-toggle aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">
+                        <i class="fas fa-moon"></i>
+                    </button>
                     <a class="btn-admin" href="admin.html" aria-label="لوحة الإدارة" title="لوحة الإدارة">
                         <i class="fas fa-user-shield"></i>
                     </a>
@@ -157,8 +171,9 @@
     <!-- Toast -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/config.js?v=20261023f"></script>
-    <script src="js/timetables.js?v=20261023f"></script>
-    <script src="js/effects.js?v=20261023f"></script>
+    <script src="js/config.js?v=20261101c"></script>
+    <script src="js/timetables.js?v=20261101c"></script>
+    <script src="js/enhance.js?v=20261101c"></script>
+    <script src="js/effects.js?v=20261101c"></script>
 </body>
 </html>
